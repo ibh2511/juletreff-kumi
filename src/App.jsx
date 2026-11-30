@@ -921,6 +921,30 @@ export default function App() {
                   gitar og vokal, og Berenice på vokal og koring, byr duoen på et
                   stemningsfullt musikalsk innslag.
                 </p>
+                <hr />
+                <img
+                  className="faq-bilde"
+                  src="images/steffen.jpg"
+                  alt="Steffen Tretvoll Althand smiler i rosa skjorte på en båt"
+                  width="900"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <h3>🎙️ Tale av Steffen Tretvoll Althand</h3>
+                <p>
+                  Steffen er styreleder i Norsk vegansamfunn og jobber som
+                  parterapeut. Med voksne barn er det nå hans tur til å bære
+                  juletradisjonene videre i familien.
+                </p>
+                <p>
+                  I terapirommet møter han mange som kjenner på tomhet når
+                  julestemningen uteblir. I innlegget spør han hva tradisjonene
+                  våre egentlig betyr, og hvordan vi kan ta vare på det
+                  viktigste når noe av innholdet endres. Som
+                  middelalderentusiast kan han fortelle at julen alltid har
+                  vært i forandring.
+                </p>
               </div>
             </details>
 
