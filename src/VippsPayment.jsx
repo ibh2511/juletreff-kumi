@@ -291,10 +291,8 @@ export default function VippsPayment({ info, id, k, lead, notis, onBytt, onVente
           <div>
             <b>Skann QR-koden med mobilen</b>
             <small>
-              Vipps åpnes med nummeret fylt ut. Skriv inn {kr} og betal
-              {info.automatisk
-                ? ", så oppdateres siden."
-                : ". Du får bekreftelse på e-post når betalingen er registrert."}
+              Vipps åpnes med nummeret fylt ut. Skriv inn {kr} og betal, og
+              trykk så «Jeg har betalt» under.
             </small>
           </div>
         </div>
