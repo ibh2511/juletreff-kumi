@@ -19,11 +19,12 @@ const AdminStats = lazy(() => import("./AdminStats.jsx"))
 const AdminLogin = lazy(() => import("./AdminLogin.jsx"))
 const LegalPage = lazy(() => import("./LegalPage.jsx"))
 
-// Bildene i full kvalitet. Matias og Birger & Berenice er med i karusellen, siden de underholder.
+// Bildene i full kvalitet. Matias, Birger & Berenice og Steffen er med i karusellen, siden de underholder.
 const IMAGES = [
   { src: "images/kumi.jpeg", alt: "Juletreff på KUMI" },
   { src: "images/matias-konsert.jpg", alt: "Matias opptrer med mikrofon" },
   { src: "images/birger-berenice-karusell.jpg", alt: "Birger og Berenice foran KUMI" },
+  { src: "images/steffen-karusell.jpg", alt: "Steffen Tretvoll Althand smiler i rosa skjorte på en båt" },
   { src: "images/munch.jpg", alt: "Juletreff på KUMI" },
 ]
 
@@ -920,6 +921,30 @@ export default function App() {
                   harmonier, akustisk gitar og musikalsk samspill. Med Birger på
                   gitar og vokal, og Berenice på vokal og koring, byr duoen på et
                   stemningsfullt musikalsk innslag.
+                </p>
+                <hr />
+                <img
+                  className="faq-bilde"
+                  src="images/steffen.jpg"
+                  alt="Steffen Tretvoll Althand smiler i rosa skjorte på en båt"
+                  width="900"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <h3>🎙️ Tale av Steffen Tretvoll Althand</h3>
+                <p>
+                  Steffen er styreleder i Norsk vegansamfunn og jobber som
+                  parterapeut. Med voksne barn er det nå hans tur til å bære
+                  juletradisjonene videre i familien.
+                </p>
+                <p>
+                  I terapirommet møter han mange som kjenner på tomhet når
+                  julestemningen uteblir. I innlegget spør han hva tradisjonene
+                  våre egentlig betyr, og hvordan vi kan ta vare på det
+                  viktigste når noe av innholdet endres. Som
+                  middelalderentusiast kan han fortelle at julen alltid har
+                  vært i forandring.
                 </p>
               </div>
             </details>
