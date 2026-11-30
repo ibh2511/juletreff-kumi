@@ -19,11 +19,12 @@ const AdminStats = lazy(() => import("./AdminStats.jsx"))
 const AdminLogin = lazy(() => import("./AdminLogin.jsx"))
 const LegalPage = lazy(() => import("./LegalPage.jsx"))
 
-// Bildene i full kvalitet. Matias og Birger & Berenice er med i karusellen, siden de underholder.
+// Bildene i full kvalitet. Matias, Birger & Berenice og Steffen er med i karusellen, siden de underholder.
 const IMAGES = [
   { src: "images/kumi.jpeg", alt: "Juletreff på KUMI" },
   { src: "images/matias-konsert.jpg", alt: "Matias opptrer med mikrofon" },
   { src: "images/birger-berenice-karusell.jpg", alt: "Birger og Berenice foran KUMI" },
+  { src: "images/steffen-karusell.jpg", alt: "Steffen Tretvoll Althand smiler i rosa skjorte på en båt" },
   { src: "images/munch.jpg", alt: "Juletreff på KUMI" },
 ]
 
