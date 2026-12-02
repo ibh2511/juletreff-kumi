@@ -89,7 +89,14 @@ export default function App() {
   const [view, setView] = useState(viewFromHash)
   const [okt, setOkt] = useState(readOkt)
   const [testpris] = useState(readTestpris)
-  const [info, setInfo] = useState({ ...DEFAULTS, ledige: null, fullt: false })
+  // Siste svar fra backend huskes i nettleseren, så plasser og pris vises med en gang neste gang siden åpnes
+  const [info, setInfo] = useState(() => {
+    try {
+      return { ...DEFAULTS, ledige: null, fullt: false, ...JSON.parse(localStorage.getItem("jt_info") || "{}") }
+    } catch {
+      return { ...DEFAULTS, ledige: null, fullt: false }
+    }
+  })
   // null | sending | redirect | sjekker | betalt | ubetalt | venter | avbrutt | waitlist | duplicate | igjen | stengt | error
   const [status, setStatus] = useState(null)
   const [errorText, setErrorText] = useState("")
@@ -118,6 +125,9 @@ export default function App() {
     apiGet(testpris ? { action: "info", testpris } : { action: "info" })
       .then((d) => {
         if (!d.ok) return
+        try {
+          if (!d.test) localStorage.setItem("jt_info", JSON.stringify(d))
+        } catch { /* privat modus: bare uten husking */ }
         setInfo((prev) => ({
           ...prev,
           ...d,
