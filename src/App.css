@@ -1732,3 +1732,30 @@ h2.tittel { white-space: nowrap; font-size: clamp(18px, 6.4vw, 34px); letter-spa
 /* Luft under hovedrettene og desserten i «Meny», før streken */
 .faq-section .faq-body p.meny-retter { margin-bottom: 28px; }
 
+
+/* «Bare N plasser igjen» rett under påmeldingsknappen, med en rolig blinkende prikk */
+.plasser-igjen {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: #ffab8a;
+}
+.plasser-igjen::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #ff5b24;
+  vertical-align: 1px;
+  animation: plasser-puls 1.8s ease-in-out infinite;
+}
+@keyframes plasser-puls {
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plasser-igjen::before { animation: none; }
+}

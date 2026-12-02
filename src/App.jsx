@@ -479,11 +479,9 @@ export default function App() {
                     <dd>{kortDato(info.fristTekst)}</dd>
                   </div>
                 </dl>
-                {(info.fullt || (info.ledige !== null && info.ledige <= 10)) && (
+                {info.fullt && (
                   <p className="fakta-status">
-                    {info.fullt
-                      ? "Fullt nå. Meld deg på ventelisten, du betaler bare hvis du får plass."
-                      : `Bare ${info.ledige} ${info.ledige === 1 ? "plass" : "plasser"} igjen`}
+                    Fullt nå. Meld deg på ventelisten, du betaler bare hvis du får plass.
                   </p>
                 )}
               </>
@@ -778,6 +776,11 @@ export default function App() {
                   >
                     {status === "sending" ? "Sender …" : knappTekst}
                   </button>
+                  {!info.fullt && info.ledige !== null && info.ledige <= 10 && (
+                    <p className="plasser-igjen">
+                      Bare {info.ledige} {info.ledige === 1 ? "plass" : "plasser"} igjen
+                    </p>
+                  )}
                 </div>
               </form>
             )}
