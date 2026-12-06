@@ -20,4 +20,5 @@ assert.strictEqual(finn('Ola Hanssen',[ch,kari,ola]),'JT-3');
 assert.strictEqual(finn('Kristian Ihle',[ch]),'JT-1','reserven når bare én venter, som før');
 assert.strictEqual(finn('Kari Hansen',[r('JT-7','Kari','Nøkleby'),kari],600,'Kari Hansen · 600 NOK · Vipps'),null,'«NOK» i bankteksten er ikke et etternavn');
 assert.strictEqual(finn('Kari Hansen',[r('JT-8','Kari','Viks'),kari],600,'Kari Hansen · Vipps'),null,'«Vipps» i bankteksten er ikke et etternavn');
+assert.strictEqual(finn('Christian Ihle',[r('JT-9','Christian','Ihle',{bank_id:'angret'})]),null,'angret betaling kobles aldri automatisk');
 console.log('kobling ok');

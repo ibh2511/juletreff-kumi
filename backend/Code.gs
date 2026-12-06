@@ -39,7 +39,8 @@ function vippsErMobil_(nr) { return String(nr || '').replace(/\D/g, '').length =
 // Kolonner i «Påmeldinger». Nye kolonner legges alltid til bakerst, så eksisterende ark virker videre.
 //  betaling   'vipps' = Vipps bedrift (ePayment), 'manuell' = Vipps privat (til mobil- eller Vipps-nummeret)
 //  vipps_navn navnet på Vipps-kontoen det betales fra, hvis deltakeren betaler fra en annens Vipps
-//  bank_id    innbetalingen i banken som betalte plassen, eller «manuell» når admin markerte den
+//  bank_id    innbetalingen i banken som betalte plassen, «manuell» når admin markerte den,
+//             eller «angret» når betalingen ble angret: da kobles den aldri automatisk igjen, bare i admin
 //  gebyr      Vipps-gebyret for salget (bare Vipps bedrift)
 //  vipps_ref  referansen til siste betaling hos Vipps bedrift (påmeldings-ID, eller ID-2, ID-3 … ved ny betaling)
 var KOLONNER = ['id', 'opprettet', 'status', 'fornavn', 'etternavn', 'epost', 'telefon', 'kommentar',
@@ -1090,7 +1091,7 @@ function annetArrangement_(tekst) {
  * så på navn og beløp. Gir påmeldingen, 'FLERE' hvis det ikke går å skille, eller null.
  */
 function finnPameldingForBetaling_(t, ventende) {
-  var kand = ventende.filter(function (r) { return ore_(r.belop) === ore_(t.belop) && etterPamelding_(t, r); });
+  var kand = ventende.filter(function (r) { return ore_(r.belop) === ore_(t.belop) && etterPamelding_(t, r) && r.bank_id !== 'angret'; });
   var id = idITekst_(t.tekst);
   if (id) {
     var nr = kand.filter(function (r) { return r.id === id; });
@@ -1257,7 +1258,7 @@ function sjekkBank_() {
       var naer = function (r) { return Math.abs(forst - new Date(r.vipps_apnet).getTime()); };
       var k = !utenNavn(t) ? [] : ventende.filter(function (r) {
         var d = forst - new Date(r.vipps_apnet).getTime();
-        return ore_(r.belop) === ore_(t.belop) && r.vipps_apnet && d > -10 * 60000 && d < 30 * 60000;
+        return ore_(r.belop) === ore_(t.belop) && r.vipps_apnet && r.bank_id !== 'angret' && d > -10 * 60000 && d < 30 * 60000;
       });
       if (!k.length || k.length !== aktuelle[ore_(t.belop)]) return null;
       aktuelle[ore_(t.belop)]--;
@@ -2029,7 +2030,7 @@ function adminOversikt_(okt) {
         trukket: r.trukket, refundert: r.refundert, refusjon: r.refusjon, notat: r.notat, test: erTest_(r), varslet: r.varslet, purret: r.purret,
         program: r.program, purringer: antallPurringer_(r), mott: r.mott, takket: r.takket,
         vippsNavn: r.vipps_navn, vippsApnet: r.vipps_apnet, gebyr: r.gebyr, bankId: r.bank_id, vippsNaa: !!aktivRef_(r),
-        iBanken: !!iBanken[r.id] || (!!r.bank_id && r.bank_id !== 'manuell'),
+        iBanken: !!iBanken[r.id] || (!!r.bank_id && ['manuell', 'angret'].indexOf(r.bank_id) < 0),
         utenEpost: HOLDER_PLASS.indexOf(r.status) >= 0 && !r.epost_sendt && !epostVenter_(r) };
     })
   };
@@ -2140,13 +2141,14 @@ function adminEndre_(p) {
     if (p.handling === 'angre') {
       if (o.status !== 'BETALT') return { ok: false, error: 'Bare betalte påmeldinger kan settes tilbake til ikke betalt' };
       if (o.betaling === 'vipps') return { ok: false, error: 'Betalt med Vipps bedrift. Bruk «Trekk påmeldingen» for å betale tilbake.' };
-      oppdater_(o._rad, { status: 'UBETALT', betalt: '', bank_id: '', notat: nyttNotat('Betaling angret' + (notat ? ': ' + notat : '')) });
+      oppdater_(o._rad, { status: 'UBETALT', betalt: '', bank_id: 'angret', notat: nyttNotat('Betaling angret' + (notat ? ': ' + notat : '')) });
       // Innbetalingen som ble koblet, tilbake i listen over ukoblede. Varslet nå, så det ikke kommer et varsel om den.
       var bAngre = o.bank_id && o.bank_id !== 'manuell' && finnBankRad_(String(o.bank_id));
       if (bAngre) oppdaterBankRad_(bAngre.row, { status: 'UMATCHET', pamelding: '', varslet: new Date() });
       venterPaBank_();
       return { ok: true, melding: o.fornavn + ' står som ikke betalt igjen og beholder plassen.' +
-        (bAngre ? ' Innbetalingen er tilbake i listen over ukoblede innbetalinger.' : '') + ' Ingen e-post er sendt.' };
+        (bAngre ? ' Innbetalingen er tilbake i listen over ukoblede innbetalinger.' : '') +
+        ' Betalingen kobles ikke automatisk igjen, så den må godkjennes her i admin. Ingen e-post er sendt.' };
     }
     if (p.handling === 'trekk') {
       if (['BETALT', 'UBETALT', 'VENTELISTE'].indexOf(o.status) < 0) return { ok: false, error: 'Påmeldingen kan ikke trekkes' };
@@ -2220,6 +2222,7 @@ function adminEndre_(p) {
       Object.assign(ny, { nokkel: nyNokkel_(), kommentar: '', epost_sendt: '', purret: '', purringer: '', program: '', mott: '', takket: '',
         vipps_navn: '', vipps_apnet: '',
         notat: nyttNotat('Overtatt fra ' + fra + ' (' + o.epost + ')' + (notat ? ': ' + notat : '')) });
+      if (o.bank_id === 'angret') ny.bank_id = ''; // den nye deltakeren har ikke angret noe
       oppdater_(o._rad, ny);
       Object.assign(o, ny);
       var sendtNy = sendBekreftelse_(o);

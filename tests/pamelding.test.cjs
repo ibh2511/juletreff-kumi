@@ -249,12 +249,18 @@ assert.ok(kall({ action: 'koble', okt: okt2, id: feil.id, bankId: 'angre-1' }).o
 assert.strictEqual(rad('feil.person@x.no').status, 'BETALT');
 const eposterForAngre = eposter.length;
 assert.match(kall({ action: 'endre', okt: okt2, id: feil.id, handling: 'angre' }).melding, /tilbake i listen/);
-assert.deepStrictEqual(['status', 'betalt', 'bank_id'].map((k) => rad('feil.person@x.no')[k]), ['UBETALT', '', '']);
+assert.deepStrictEqual(['status', 'betalt', 'bank_id'].map((k) => rad('feil.person@x.no')[k]), ['UBETALT', '', 'angret'], 'kobles ikke automatisk igjen');
 const angret = ark['Bank'].rader.find((r) => r[1] === 'angre-1');
 assert.deepStrictEqual([angret[8], angret[9]], ['UMATCHET', '']);
 assert.ok(kall({ action: 'oversikt', okt: okt2 }).bankrader.some((b) => b.bankId === 'angre-1'));
 assert.strictEqual(eposter.length, eposterForAngre, 'ingen e-post');
 assert.match(kall({ action: 'endre', okt: okt2, id: feil.id, handling: 'angre' }).error, /Bare betalte/);
+// Angret: en innbetaling med riktig navn kobles ikke automatisk igjen, bare i admin
+const forAngretSjekk = ctx.bankTransaksjoner_;
+ctx.bankTransaksjoner_ = () => [{ ...tx('angre-2', 0, 'Feil Person'), tekst: 'Feil Person Straksbetaling BOOKED' }];
+ctx.sjekkBank_();
+ctx.bankTransaksjoner_ = forAngretSjekk;
+assert.strictEqual(rad('feil.person@x.no').status, 'UBETALT', 'angret betaling kobles ikke automatisk');
 // Markert betalt uten kobling: bare tilbake til ubetalt
 assert.ok(kall({ action: 'endre', okt: okt2, id: tone.id, handling: 'angre' }).ok);
 assert.strictEqual(rad('tone@x.no').status, 'UBETALT');

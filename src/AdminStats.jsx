@@ -1179,6 +1179,9 @@ export default function AdminStats({ okt, onLogout }) {
                           {r.betaling === "manuell" ? " · Vipps privat" : ""}
                           {r.vippsNaa ? " · i Vipps nå" : ""}
                           {r.iBanken ? " · 🏦 funnet i banken" : ""}
+                          {r.status === "UBETALT" && r.bankId === "angret"
+                            ? " · ⚠️ betalingen ble angret, kobles ikke automatisk: godkjenn manuelt"
+                            : ""}
                           {r.status === "BETALT" && r.betaling === "manuell" && !r.iBanken
                             ? " · ✋ markert for hånd, ikke sett i banken ennå"
                             : ""}
@@ -1279,6 +1282,12 @@ export default function AdminStats({ okt, onLogout }) {
                                 kommer tilbake i listen over ukoblede
                                 innbetalinger, så du kan koble den til riktig
                                 person. Ingen e-post sendes.
+                              </p>
+                            )}
+                            {aapen.handling === "angre" && (
+                              <p className="liten">
+                                ⚠️ Etterpå kobles betalingen ikke automatisk.
+                                Den må godkjennes manuelt her i admin.
                               </p>
                             )}
                             {aapen.handling === "frigi" && (
