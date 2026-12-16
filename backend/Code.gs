@@ -1852,7 +1852,7 @@ function sendRefundertEpost_(r, belop) {
     'Spørsmål? Svar på denne e-posten.');
 }
 
-var STANDARD_PROGRAM = '18.30 Ankomst og mingling\n19.00 Velkommen\n19.10 Middag\n19.55 Musikk med Matias\n20.10 Innlegg om veganisme og juletradisjoner med Steffen Tretvoll Althand\n20.30 Musikk med Birger og Berenice\n20.45 Dessert og mingling\n21.15 Avslutning\n21.30 Vi går videre til MUNCH bar';
+var STANDARD_PROGRAM = '18.30 Ankomst og mingling\n19.00 Velkommen\n19.10 Middag\n19.55 Musikk med Birger og Berenice\n20.10 Innlegg om veganisme og juletradisjoner med Steffen Tretvoll Althand\n20.30 Musikk med Matias\n20.45 Dessert og mingling\n21.15 Avslutning\n21.30 Vi går videre til MUNCH bar';
 var STANDARD_TAKK = 'Tusen takk for at du var med på juletreffet på KUMI! Vi håper du koste deg like mye som oss 😊\n\nBli med å feire nyttårsaften med oss på Kulturhuset, torsdag 31. desember fra kl 22.00 ✨';
 var MUNCH_BAR_URL = 'https://www.munch.no/mat-drikke-MUNCH/munch-bar/';
 var NYTTARSTREFF_URL = 'https://facebook.com/events/s/-nyttarstreff-2027-kulturhuset/2209556336621415/';
