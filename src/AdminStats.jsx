@@ -84,6 +84,7 @@ export default function AdminStats({ okt, onLogout }) {
   const [medUbetalte, setMedUbetalte] = useState(false)
   const [bekreftProgram, setBekreftProgram] = useState(false)
   const [bekreftTakk, setBekreftTakk] = useState(false)
+  const [bekreftNyttar, setBekreftNyttar] = useState(false)
   const [slett, setSlett] = useState(null) // null = lukket, ellers teksten som er skrevet
   const [varsle, setVarsle] = useState(true) // send e-post til deltakeren ved trekk og refusjon
   const [innsjekk, setInnsjekk] = useState(false)
@@ -236,6 +237,7 @@ export default function AdminStats({ okt, onLogout }) {
   const startet = Date.now() > new Date(arr.start).getTime()
   const ekte = data.deltakere.filter((r) => !r.test)
   const utenProgram = ekte.filter((r) => r.status === "BETALT" && !r.program).length
+  const venterUtenNyttar = ekte.filter((r) => r.status === "VENTELISTE" && !r.takket).length
   const ubetalteUtenProgram = ekte.filter((r) => r.status === "UBETALT" && !r.program).length
   const paameldte = ekte.filter((r) => ["BETALT", "UBETALT"].includes(r.status))
   const mott = paameldte.filter((r) => r.mott).length
@@ -579,6 +581,7 @@ export default function AdminStats({ okt, onLogout }) {
                 <option value="refundert">E-post: pengene er betalt tilbake</option>
                 <option value="program">E-post: fellesmail med program</option>
                 <option value="takk">E-post: takkemail</option>
+                <option value="nyttar">E-post: nyttårsaften (til ventelisten)</option>
                 <option value="rapport">E-post: daglig statusmail til admin</option>
                 <option value="feilbelop">Varsel til deg: betaling med feil beløp</option>
                 <option value="ikkekoblet">Varsel til deg: betaling som ikke ble koblet</option>
@@ -876,6 +879,48 @@ export default function AdminStats({ okt, onLogout }) {
               <div className="liten">🔒 Kan sendes når arrangementet har startet.</div>
             )}
             {vis("takk")}
+          </div>
+
+          <div className="innstilling">
+            <div className="innstilling-tittel">Nyttårsaften til ventelisten</div>
+            <div className="liten">
+              Takker for interessen og inviterer alle på ventelisten til nyttårstreffet på
+              Kulturhuset 31. desember. Hver person får den bare én gang.
+            </div>
+            <div className="innstilling-rad">
+              {bekreftNyttar ? (
+                <>
+                  <button
+                    className="mini ok"
+                    disabled={jobber}
+                    onClick={() =>
+                      send({ action: "takkemail", venteliste: true }, "nyttar", () =>
+                        setBekreftNyttar(false)
+                      )
+                    }
+                  >
+                    {jobber ? "Sender …" : `Ja, send til ${venterUtenNyttar}`}
+                  </button>
+                  <button className="mini" onClick={() => setBekreftNyttar(false)}>
+                    Avbryt
+                  </button>
+                </>
+              ) : (
+                <button
+                  className="mini ok"
+                  disabled={jobber || venterUtenNyttar === 0}
+                  onClick={() => setBekreftNyttar(true)}
+                >
+                  🎆 Send til ventelisten
+                </button>
+              )}
+            </div>
+            <div className="liten">
+              {venterUtenNyttar === 0
+                ? "Ingen på ventelisten mangler mailen."
+                : `${venterUtenNyttar} på ventelisten har ikke fått den ennå.`}
+            </div>
+            {vis("nyttar")}
           </div>
         </div>
       </section>

@@ -90,6 +90,13 @@ assert.ok(kall({ action: 'fellesmail', okt }).ok);
 assert.strictEqual(mailUnderLas, 0, 'ingen e-post sendt mens låsen holdes');
 assert.match(kall({ action: 'fellesmail', okt }).error, /fra før/);
 
+// Nyttårsmail: bare til ventelisten (også før arrangementet), én gang per person
+const forNyttar = eposter.length;
+assert.ok(kall({ action: 'takkemail', okt, venteliste: true }).ok);
+assert.deepStrictEqual(eposter.slice(forNyttar).map((e) => e.til), ['per@x.no']);
+assert.match(kall({ action: 'takkemail', okt, venteliste: true }).error, /fra før/);
+assert.match(kall({ action: 'takkemail', okt }).error, /har startet/);
+
 // Purring: merket under låsen, satt tilbake når e-posten feiler
 naa += DOGN;
 mailFeiler = true;

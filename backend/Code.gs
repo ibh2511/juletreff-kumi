@@ -1906,6 +1906,19 @@ function sendTakkEpost_(r) {
     'Vi sletter opplysningene dine senest tre måneder etter arrangementet.');
 }
 
+/** Til ventelisten: de fikk ikke plass på juletreffet, men inviteres til nyttårstreffet. Sendes manuelt fra admin. */
+function sendNyttarEpost_(r) {
+  sendEpost_(r.epost, (erTest_(r) ? '[TEST] ' : '') + '🎆 Bli med på nyttårsaften! Fra Juletreff på KUMI',
+    'Hei ' + r.fornavn + '!\n\nTusen takk for at du ville være med på juletreffet på KUMI! Det ble fullt denne gangen, ' +
+    'men vi håper du vil feire nyttårsaften med oss i stedet.\n\nVi møtes på Kulturhuset, torsdag 31. desember fra kl 22.00 ✨\n\n' +
+    'Facebook-eventet: ' + NYTTARSTREFF_URL + '\n\nGod jul og godt nyttår!',
+    epostHei_(r.fornavn, 'Bli med på nyttårsaften 🎆') +
+    epostAvsnitt_('Tusen takk for at du ville være med på juletreffet på KUMI! Det ble fullt denne gangen, men vi håper du vil feire nyttårsaften med oss i stedet.') +
+    epostAvsnitt_('Vi møtes på <b>Kulturhuset, torsdag 31. desember fra kl 22.00</b> ✨') +
+    epostKnapp_(NYTTARSTREFF_URL, 'Bli med på nyttårstreffet 🎆'),
+    'Vi sletter opplysningene dine senest tre måneder etter juletreffet.');
+}
+
 /* ------------------------------------------------------------------ */
 /* Besøksstatistikk                                                    */
 /* ------------------------------------------------------------------ */
@@ -2200,7 +2213,7 @@ function adminEndre_(p) {
       if (!erTest_(o) && opptatte_(alle_()) >= a.kapasitet) {
         return { ok: false, error: 'Det er ingen ledige plasser. Øk antall plasser under Innstillinger først, hvis du vil gi plass likevel.' };
       }
-      oppdater_(o._rad, { status: 'UBETALT', betaling: a.vippsAktiv ? 'vipps' : 'manuell', notat: nyttNotat('Fikk plass fra ventelisten') });
+      oppdater_(o._rad, { status: 'UBETALT', betaling: a.vippsAktiv ? 'vipps' : 'manuell', notat: nyttNotat('Fikk plass fra ventelisten'), takket: '' }); // nyttårsmailen brukte «takket», så takkemailen kan komme senere
       o.status = 'UBETALT';
       if (!a.vippsAktiv) venterPaBank_();
       sendBekreftelse_(o);
@@ -2660,26 +2673,30 @@ function adminFellesmail_(p) {
 function adminTakkemail_(p) {
   if (!sjekkOkt_(p.okt)) return { ok: false, utlogget: true, error: 'Logg inn på nytt' };
   begrens_('endre', 60);
-  if (Date.now() < arrangement_().start.getTime()) return { ok: false, error: 'Takkemailen kan sendes når arrangementet har startet.' };
+  var vente = p.venteliste === true || p.venteliste === 'true';
+  var navn = vente ? 'Nyttårsmailen' : 'Takkemailen';
+  if (!vente && Date.now() < arrangement_().start.getTime()) return { ok: false, error: 'Takkemailen kan sendes når arrangementet har startet.' };
   var hadde = 0, ut = [];
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     var ekte = alle_().filter(function (r) { return !erTest_(r) && HOLDER_PLASS.indexOf(r.status) >= 0; });
     var brukteInnsjekk = ekte.some(function (r) { return r.mott; });
-    var mottakere = ekte.filter(function (r) { return brukteInnsjekk ? r.mott : r.status === 'BETALT'; });
-    if (!mottakere.length) return { ok: false, error: 'Ingen å sende til.' };
+    // Ventelisten får aldri takkemailen, så «takket» merker for dem at nyttårsmailen er sendt
+    var mottakere = vente ? alle_().filter(function (r) { return !erTest_(r) && r.status === 'VENTELISTE'; })
+      : ekte.filter(function (r) { return brukteInnsjekk ? r.mott : r.status === 'BETALT'; });
+    if (!mottakere.length) return { ok: false, error: vente ? 'Ingen står på ventelisten.' : 'Ingen å sende til.' };
     mottakere.forEach(function (r) {
       if (r.takket) { hadde++; return; }
       oppdater_(r._rad, { takket: new Date() });
       ut.push(r);
     });
   } finally { lock.releaseLock(); }
-  var res = sendTilAlle_(ut, sendTakkEpost_, function () { return { takket: '' }; });
+  var res = sendTilAlle_(ut, vente ? sendNyttarEpost_ : sendTakkEpost_, function () { return { takket: '' }; });
   var sendt = res.sendt, feilet = res.feilet;
   if (!sendt && feilet) return { ok: false, error: 'Ingen e-poster ble sendt. Dagens e-postkvote kan være brukt opp. Prøv igjen i morgen.' };
-  if (!sendt) return { ok: false, error: 'Alle ' + hadde + ' har fått takkemailen fra før.' };
-  return { ok: true, melding: 'Takkemailen er sendt til ' + sendt + (sendt === 1 ? ' person' : ' personer') + '.' +
+  if (!sendt) return { ok: false, error: 'Alle ' + hadde + ' har fått ' + navn.toLowerCase() + ' fra før.' };
+  return { ok: true, melding: navn + ' er sendt til ' + sendt + (sendt === 1 ? ' person' : ' personer') + '.' +
     (hadde ? ' ' + hadde + ' hadde fått den fra før.' : '') +
     (feilet ? ' ' + feilet + ' feilet. Trykk på nytt senere, så får bare de som mangler.' : '') };
 }
@@ -2768,6 +2785,7 @@ var TEST_EPOSTER = {
   refundert: 'Pengene er betalt tilbake',
   program: 'Fellesmail med program',
   takk: 'Takkemail etter arrangementet',
+  nyttar: 'Invitasjon til nyttårsaften (til ventelisten)',
   frigitt: 'Plassen er frigitt (ikke betalt etter tre purringer)',
   sistepurring: 'Siste påminnelse om betaling',
   rapport: 'Daglig statusmail til admin',
@@ -2796,6 +2814,7 @@ function testEpost_(type, p) {
     else if (type === 'refundert') sendRefundertEpost_(r, a.pris);
     else if (type === 'program') { r.status = 'BETALT'; sendProgramEpost_(r); }
     else if (type === 'takk') sendTakkEpost_(r);
+    else if (type === 'nyttar') sendNyttarEpost_(r);
     else if (type === 'frigitt') sendTrukketEpost_(r, 0, false, true);
     else if (type === 'sistepurring') { r.purringer = MAKS_PURRINGER - 1; sendPurring_(r); }
     else if (['feilbelop', 'ikkekoblet', 'vippsfeil', 'utloper', 'frakoblet'].indexOf(type) >= 0) {
