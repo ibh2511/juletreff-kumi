@@ -1873,23 +1873,20 @@ function sendProgramEpost_(r) {
   }).join('');
   var kart = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('KUMI Operagata 71B Oslo');
   var ubetalt = r.status === 'UBETALT';
-  var tlf = cfg_('KONTAKT_TELEFON', '');
   sendEpost_(r.epost, (erTest_(r) ? '[TEST] ' : '') + '✨ Snart juletreff på KUMI 🥂 Her er programmet',
     'Hei ' + r.fornavn + '!\n\nSnart er det juletreff: ' + a.dato + ' på ' + a.sted + '.\n\nProgram:\n' + linjer.join('\n') +
     (ubetalt ? '\n\nVi har ikke registrert betalingen din ennå. ' + vippsTekst_(r) : '') +
     '\n\nKart: ' + kart + '\nMUNCH bar (20 års aldersgrense): ' + MUNCH_BAR_URL + '\nDrikkemeny på MUNCH bar: ' + MUNCH_MENY_URL +
-    (tlf ? '\n\nFinner du ikke fram på dagen? Ring ' + tlf + '.' : '') +
-    '\nFacebook-eventet: ' + facebookUrl_() + '\n\nVi gleder oss til å se deg!',
+    '\n\nVi gleder oss til å se deg 😊',
     epostHei_(r.fornavn, 'Snart er det juletreff 🥂') +
     epostAvsnitt_(e(a.dato) + '<br>' + e(a.sted)) +
     '<h3 style="color: #edb77d; font-size: 1.1rem; margin: 30px 0 10px 0; text-align: center;">Program</h3>' +
     epostTabell_(rader) +
     (ubetalt ? vippsBoks_(r, 'Vi har ikke registrert betalingen din ennå.') : '') +
     epostKnapp_(kart, 'Finn veien til KUMI 📍') +
-    (tlf ? epostAvsnitt_('Finner du ikke fram på dagen? Ring <a href="tel:+47' + tlf.replace(/\D/g, '') + '" style="color: #edb77d;"><b>' + e(tlf) + '</b></a>.') : '') +
     epostAvsnitt_('Etterpå går vi videre til <a href="' + MUNCH_BAR_URL + '" style="color: #edb77d;">MUNCH bar</a> i 13. etasje på MUNCH (20 års aldersgrense). ' +
       'Drikkemenyen finner du <a href="' + MUNCH_MENY_URL + '" style="color: #edb77d;">her</a>.') +
-    epostAvsnitt_('Følg med på <a href="' + facebookUrl_() + '" style="color: #edb77d;">Facebook-eventet</a> for siste nytt. Vi gleder oss til å se deg!'),
+    epostAvsnitt_('Vi gleder oss til å se deg 😊'),
     Date.now() > a.start.getTime() - 48 * 36e5
       ? 'Kan du ikke komme likevel? Svar på denne e-posten. Det er under 48 timer igjen, så ved avmelding med legeerklæring beholder vi ' + a.noshow + ' kr til KUMIs no-show-gebyr.'
       : 'Kan du ikke komme likevel? Svar på denne e-posten. Avmelding krever legeerklæring, og under 48 timer før beholder vi ' + a.noshow + ' kr til KUMIs no-show-gebyr.');
