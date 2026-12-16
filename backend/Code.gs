@@ -1853,7 +1853,7 @@ function sendRefundertEpost_(r, belop) {
 }
 
 var STANDARD_PROGRAM = '18.30 Ankomst på KUMI\n19.00 Middag serveres\n19.30 Birger\n21.30 Vi går videre til MUNCH bar';
-var STANDARD_TAKK = 'Tusen takk for at du var med på juletreffet på KUMI! Vi håper du koste deg like mye som oss.\n\nGod jul og godt nytt år!';
+var STANDARD_TAKK = 'Tusen takk for at du var med på juletreffet på KUMI! Vi håper du koste deg like mye som oss 😊\n\nBli med å feire nyttårsaften med oss på Kulturhuset, torsdag 31. desember fra kl 22.00 ✨';
 var MUNCH_BAR_URL = 'https://www.munch.no/mat-drikke-MUNCH/munch-bar/';
 var NYTTARSTREFF_URL = 'https://facebook.com/events/s/-nyttarstreff-2027-kulturhuset/2209556336621415/';
 var MUNCH_MENY_URL = 'https://www.munch.no/globalassets/foto-munch/mat-og-drikke/menyer/munch-bar-13th-17.10.pdf';
