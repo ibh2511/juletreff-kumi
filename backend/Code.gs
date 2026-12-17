@@ -1663,7 +1663,7 @@ function epostRamme_(kropp, bunntekst) {
     '</td></tr>' +
     '<tr><td class="indre" style="background-color: #333; color: #F4EADF; font-size: 16px; padding: 12px;" bgcolor="#333">' + kropp + '</td></tr>' +
     '<tr><td style="background-color: #111; padding: 20px; text-align: center; color: #777; border-radius: 0 0 15px 15px;" bgcolor="#111">' +
-    '<p style="font-size: .8rem; margin: 0 0 6px 0;">' + bunntekst + '</p>' +
+    '<p style="font-size: .8rem; margin: 0 0 14px 0;">' + bunntekst + '</p>' +
     '<p style="font-size: .8rem; margin: 0;"><a href="' + site + '/#vilkar" style="color: #999;">Salgsvilkår</a> · ' +
     '<a href="' + site + '/#personvern" style="color: #999;">Personvern</a></p>' +
     '</td></tr></table></td></tr></table></div></body></html>';
@@ -1889,7 +1889,7 @@ function sendProgramEpost_(r) {
     epostKnapp_(kart, 'Finn veien til KUMI 📍') +
     epostAvsnitt_('Etterpå går vi videre til <a href="' + MUNCH_BAR_URL + '" style="color: #edb77d;">MUNCH bar</a> i 13. etasje på MUNCH (20 års aldersgrense). ' +
       'Drikkemenyen finner du <a href="' + MUNCH_MENY_URL + '" style="color: #edb77d;">her</a>.') +
-    epostAvsnitt_('Vi gleder oss til å se deg 😊'),
+    epostAvsnitt_('Vi gleder oss til å se deg 😊') + '<div style="height: 20px;"></div>',
     'Har du spørsmål, eller kan du ikke komme? Svar på denne e-posten.');
 }
 
