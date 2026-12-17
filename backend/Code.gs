@@ -1887,9 +1887,7 @@ function sendProgramEpost_(r) {
     epostAvsnitt_('Etterpå går vi videre til <a href="' + MUNCH_BAR_URL + '" style="color: #edb77d;">MUNCH bar</a> i 13. etasje på MUNCH (20 års aldersgrense). ' +
       'Drikkemenyen finner du <a href="' + MUNCH_MENY_URL + '" style="color: #edb77d;">her</a>.') +
     epostAvsnitt_('Vi gleder oss til å se deg 😊'),
-    Date.now() > a.start.getTime() - 48 * 36e5
-      ? 'Kan du ikke komme likevel? Svar på denne e-posten. Det er under 48 timer igjen, så ved avmelding med legeerklæring beholder vi ' + a.noshow + ' kr til KUMIs no-show-gebyr.'
-      : 'Kan du ikke komme likevel? Svar på denne e-posten. Avmelding krever legeerklæring, og under 48 timer før beholder vi ' + a.noshow + ' kr til KUMIs no-show-gebyr.');
+    'Har du spørsmål, eller kan du ikke komme? Svar på denne e-posten.');
 }
 
 /** Takk for sist. Sendes manuelt fra admin etter arrangementet. */
