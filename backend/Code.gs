@@ -1884,7 +1884,7 @@ function sendProgramEpost_(r) {
     epostAvsnitt_(e(a.dato) + '<br>' + e(a.sted)) +
     '<h3 style="color: #edb77d; font-size: 1.1rem; margin: 30px 0 10px 0; text-align: center;">Program</h3>' +
     epostTabell_(rader) +
-    epostAvsnitt_('<i>' + drikkeTekst_(a) + '</i>') +
+    epostAvsnitt_('<i>' + drikkeTekst_(a) + '</i>', true) +
     (ubetalt ? vippsBoks_(r, 'Vi har ikke registrert betalingen din ennå.') : '') +
     epostKnapp_(kart, 'Finn veien til KUMI 📍') +
     epostAvsnitt_('Etterpå går vi videre til <a href="' + MUNCH_BAR_URL + '" style="color: #edb77d;">MUNCH bar</a> i 13. etasje på MUNCH (20 års aldersgrense). ' +
