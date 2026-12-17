@@ -1858,6 +1858,7 @@ var MUNCH_BAR_URL = 'https://www.munch.no/mat-drikke-MUNCH/munch-bar/';
 var NYTTARSTREFF_URL = 'https://facebook.com/events/s/-nyttarstreff-2027-kulturhuset/2209556336621415/';
 var MUNCH_MENY_URL = 'https://www.munch.no/globalassets/foto-munch/mat-og-drikke/menyer/munch-bar-13th-17.10.pdf';
 var MAKS_PURRINGER = 3;
+var DRIKKE_TEKST = 'Prisen dekker julemåltid og underholdning. Drikke på KUMI og MUNCH bar betaler du selv.';
 function takk_() { return cfg_('TAKK_TEKST', STANDARD_TAKK); }
 function antallPurringer_(r) { return Number(r.purringer) || (r.purret ? 1 : 0); }
 function program_() { return cfg_('PROGRAM_TEKST', STANDARD_PROGRAM); }
@@ -1875,6 +1876,7 @@ function sendProgramEpost_(r) {
   var ubetalt = r.status === 'UBETALT';
   sendEpost_(r.epost, (erTest_(r) ? '[TEST] ' : '') + '✨ Snart juletreff på KUMI 🥂 Her er programmet',
     'Hei ' + r.fornavn + '!\n\nSnart er det juletreff: ' + a.dato + ' på ' + a.sted + '.\n\nProgram:\n' + linjer.join('\n') +
+    '\n\n' + DRIKKE_TEKST +
     (ubetalt ? '\n\nVi har ikke registrert betalingen din ennå. ' + vippsTekst_(r) : '') +
     '\n\nKart: ' + kart + '\nMUNCH bar (20 års aldersgrense): ' + MUNCH_BAR_URL + '\nDrikkemeny på MUNCH bar: ' + MUNCH_MENY_URL +
     '\n\nVi gleder oss til å se deg 😊',
@@ -1882,6 +1884,7 @@ function sendProgramEpost_(r) {
     epostAvsnitt_(e(a.dato) + '<br>' + e(a.sted)) +
     '<h3 style="color: #edb77d; font-size: 1.1rem; margin: 30px 0 10px 0; text-align: center;">Program</h3>' +
     epostTabell_(rader) +
+    epostAvsnitt_('<i>' + DRIKKE_TEKST + '</i>') +
     (ubetalt ? vippsBoks_(r, 'Vi har ikke registrert betalingen din ennå.') : '') +
     epostKnapp_(kart, 'Finn veien til KUMI 📍') +
     epostAvsnitt_('Etterpå går vi videre til <a href="' + MUNCH_BAR_URL + '" style="color: #edb77d;">MUNCH bar</a> i 13. etasje på MUNCH (20 års aldersgrense). ' +
