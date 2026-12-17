@@ -98,7 +98,10 @@ export default function App() {
     }
   })
   // null | sending | redirect | sjekker | betalt | ubetalt | venter | avbrutt | waitlist | duplicate | igjen | stengt | error
-  const [status, setStatus] = useState(null)
+  // Stengt sist siden ble åpnet: vis beskjeden med en gang, ikke skjemaet mens backend svarer
+  const [status, setStatus] = useState(() =>
+    info.stengt && !window.location.search.includes("betaling=") ? "stengt" : null,
+  )
   const [errorText, setErrorText] = useState("")
   const [detaljer, setDetaljer] = useState(null)
   // «igjen»: påmeldt fra før uten å ha betalt. Backend sender betalingslenken på nytt, og sier om den ble sendt.
@@ -124,7 +127,7 @@ export default function App() {
     trackVisit()
     apiGet(testpris ? { action: "info", testpris } : { action: "info" })
       .then((d) => {
-        if (!d.ok) return
+        if (!d.ok) return setInfo((prev) => ({ ...prev, stengt: prev.stengt ?? false }))
         try {
           if (!d.test) localStorage.setItem("jt_info", JSON.stringify(d))
         } catch { /* privat modus: bare uten husking */ }
@@ -133,8 +136,9 @@ export default function App() {
           ...d,
         }))
         if (d.stengt) setStatus((s) => s ?? "stengt")
+        else setStatus((s) => (s === "stengt" ? null : s))
       })
-      .catch(() => {})
+      .catch(() => setInfo((prev) => ({ ...prev, stengt: prev.stengt ?? false })))
   }, [testpris])
 
   // Betalingssiden: ?betaling=JT-1001&k=... Hit kommer deltakeren tilbake fra Vipps bedrift, fra
@@ -230,7 +234,8 @@ export default function App() {
   }, [view])
 
   // Flytende etiketter og FAQ må kobles på nytt når forsiden vises
-  const skjemaSynlig = view === "main" && !FERDIG.includes(status)
+  // Første besøk: skjemaet venter til backend har sagt om påmeldingen er åpen
+  const skjemaSynlig = view === "main" && !FERDIG.includes(status) && info.stengt !== undefined
   const betalingPagar = ["sjekker", "redirect", "ubetalt", "venter"].includes(status)
   useEffect(() => {
     if (view !== "main") return
