@@ -1858,7 +1858,7 @@ var MUNCH_BAR_URL = 'https://www.munch.no/mat-drikke-MUNCH/munch-bar/';
 var NYTTARSTREFF_URL = 'https://facebook.com/events/s/-nyttarstreff-2027-kulturhuset/2209556336621415/';
 var MUNCH_MENY_URL = 'https://www.munch.no/globalassets/foto-munch/mat-og-drikke/menyer/munch-bar-13th-17.10.pdf';
 var MAKS_PURRINGER = 3;
-function drikkeTekst_(a) { return 'Forhåndsbetalingen på ' + a.pris + ' kr dekker julemåltid og underholdning. Drikke på KUMI og MUNCH bar betaler du selv.'; }
+function drikkeTekst_(a) { return 'Forhåndsbetalingen på ' + a.pris + ' kr dekker julemåltid og underholdning. Vil du ha drikke på KUMI eller MUNCH bar, betaler du det selv på stedet.'; }
 function takk_() { return cfg_('TAKK_TEKST', STANDARD_TAKK); }
 function antallPurringer_(r) { return Number(r.purringer) || (r.purret ? 1 : 0); }
 function program_() { return cfg_('PROGRAM_TEKST', STANDARD_PROGRAM); }
