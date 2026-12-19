@@ -652,6 +652,29 @@ function pollPending() {
   });
   // Reserve hvis bankutløseren ikke går: betalingsinfoen kommer senest etter et kvarter.
   try { sendVentendeBetalingsinfo_(15); } catch (err) { console.error(err); }
+  try { takkAutomatisk_(); } catch (err) { console.error(err); }
+}
+
+// Innsjekken ble ikke fullført, så takkemailen går til alle betalte. Kjøres av pollPending (hvert 5. minutt).
+var TAKK_AUTO = new Date('2026-12-19T08:00:00+01:00');
+function takkAutomatisk_() {
+  var props = PropertiesService.getScriptProperties();
+  if (Date.now() < TAKK_AUTO.getTime() || props.getProperty('TAKK_AUTO_SENDT')) return;
+  var ut = [];
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    alle_().forEach(function (r) {
+      if (erTest_(r) || r.status !== 'BETALT' || r.takket) return;
+      oppdater_(r._rad, { takket: new Date() });
+      ut.push(r);
+    });
+    props.setProperty('TAKK_AUTO_SENDT', String(new Date())); // etter lesingen, så en feil i regnearket gir nytt forsøk om 5 min
+  } finally { lock.releaseLock(); }
+  var res = sendTilAlle_(ut, sendTakkEpost_, function () { return { takket: '' }; });
+  var til = rapportMottaker_();
+  if (til) MailApp.sendEmail(til, 'Takkemailen er sendt', 'Takkemailen ble sendt automatisk til ' + res.sendt + ' personer.' +
+    (res.feilet ? ' ' + res.feilet + ' feilet. Trykk «Send takkemail» i admin, så får bare de som mangler.' : ''));
 }
 
 /* ------------------------------------------------------------------ */
